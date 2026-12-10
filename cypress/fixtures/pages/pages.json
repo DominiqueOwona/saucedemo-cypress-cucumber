@@ -1,52 +1,28 @@
 {
   "Common": {
     "Buttons": {
-      "Login": {
-        "CSS": "[type='submit']"
-      },
-      "Menu": {
-        "CSS": "[id='react-burger-menu-btn']"
-      },
-      "Logout": {
-        "CSS": "[id='logout_sidebar_link']"
-      },
-
-      "AddtocartProduct": {
-        "CSS": "[id='add-to-cart-sauce-labs-fleece-jacket']"
-      },
-
-      "CartIcon": { 
-        "CSS":".shopping_cart_link"
-      }
-
+      "Login": { "CSS": "[data-test='login-button']" },
+      "Menu": { "CSS": "#react-burger-menu-btn" },
+      "Logout": { "CSS": "#logout_sidebar_link" },
+      "CartIcon": { "CSS": ".shopping_cart_link" }
     },
     "Fields": {
-      "Username": {
-        "CSS": "[data-test='username']"
-      },
-      "Password": {
-        "CSS": "[data-test='password']"
-      }
+      "Username": { "CSS": "[data-test='username']" },
+      "Password": { "CSS": "[data-test='password']" }
     },
     "Selects": {
-      "ProductsName": {
-        "CSS":"#item_5_title_link",
-        "text": "Sauce Labs Fleece Jacket"
-      },
-      "ProductsPrice": {
-        "CSS":".inventory_item_price",
-        "text": "$49.99"
-      },
-      "SortContainer": {
-        "CSS": "[data-test='product_sort_container']"
-      }
+      "ErrorMessage": { "CSS": "[data-test='error']" },
+      "SortContainer": { "CSS": "select.product_sort_container" },
+      "InventoryItem": { "CSS": ".inventory_item" },
+      "CartItem": { "CSS": ".cart_item" },
+      "CartBadge": { "CSS": ".shopping_cart_badge" },
+      "ItemName": { "CSS": ".inventory_item_name" },
+      "ItemPrice": { "CSS": ".inventory_item_price" }
     }
   },
   "Home": {
-    "Path": "https://www.saucedemo.com/",
+    "Path": "/",
     "Buttons": {},
     "Fields": {}
   }
 }
-
-      

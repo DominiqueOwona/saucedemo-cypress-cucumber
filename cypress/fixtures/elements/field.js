@@ -1,14 +1,11 @@
 import { getCurrentPage } from "../pages/page";
 
+// An empty value leaves the field empty (needed for the "required field" tests).
 export const enterIntoField = (fieldName, text) => {
-  cy.log(
-    "Step--------------entering into field " + fieldName + " text " + text
-  );
-  const page = getCurrentPage();
-  const locator = page.fields[fieldName];
-
-  cy.get(locator.CSS).should("be.enabled");
-  cy.get(locator.CSS).clear();
-  cy.get(locator.CSS).should("be.enabled");
-  cy.get(locator.CSS).scrollIntoView().type(`${text}`);
+  cy.log("Entering into field " + fieldName);
+  const locator = getCurrentPage().fields[fieldName];
+  cy.get(locator.CSS).should("be.enabled").clear();
+  if (text) {
+    cy.get(locator.CSS).type(text, { log: false });
+  }
 };

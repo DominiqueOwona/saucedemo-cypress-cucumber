@@ -1,10 +1,7 @@
 import { getCurrentPage } from "../pages/page";
 
 export const clickButton = (buttonName) => {
-  cy.log("Step--------------clicking button " + buttonName);
-  const page = getCurrentPage();
-  const locator = page.buttons[buttonName];
-  cy.wait(500);
-  cy.get(locator.CSS).should("not.be.disabled");
-  cy.get(locator.CSS).scrollIntoView().click();
+  cy.log("Clicking button " + buttonName);
+  const locator = getCurrentPage().buttons[buttonName];
+  cy.get(locator.CSS).should("be.visible").and("not.be.disabled").click();
 };
