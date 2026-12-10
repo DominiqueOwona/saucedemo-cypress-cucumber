@@ -1,23 +1,23 @@
 Feature: Authentication
+  Users can log in and out of Swag Labs. Invalid or locked accounts see a clear error message.
 
-    Scenario Outline: standard user can login and log out
-        Given I navigate to the page: "Home"
-        Then I see text "<welcomeMessage>" on the page
-        When I login as a "<user>" user
-        Then I see text "<text>" on the page
-        When I log out
-        Then I see text "<welcomeMessage>" on the page
+  Background:
+    Given I navigate to the page: "Home"
+    Then I see text "Swag Labs" on the page
 
-    Examples:
-        | user     | text     | welcomeMessage |
-        | Standard | Products | Swag Labs      |
+  Scenario: Standard user can log in and log out
+    When I login as a "Standard" user
+    Then I see text "Products" on the page
+    When I log out
+    Then I see text "Swag Labs" on the page
 
-    Scenario Outline: Locked user cannot login, and sees the error message
-        Given I navigate to the page: "Home"
-        Then I see text "<welcomeMessage>" on the page
-        When I login as a "<user>" user
-        Then I see text "<errorMessage>" on the page
+  Scenario Outline: Login is refused with an error message (<case>)
+    When I login with username "<username>" and password "<password>"
+    Then I see the error message "<errorMessage>"
 
     Examples:
-        | user   | errorMessage                          | welcomeMessage |
-        | Locked | Sorry, this user has been locked out. | Swag Labs      |
+      | case             | username        | password      | errorMessage                                                              |
+      | locked user      | locked_out_user | secret_sauce  | Sorry, this user has been locked out.                                     |
+      | wrong password   | standard_user   | wrong_secret  | Username and password do not match any user in this service              |
+      | empty username   |                 | secret_sauce  | Username is required                                                      |
+      | empty password   | standard_user   |               | Password is required                                                      |

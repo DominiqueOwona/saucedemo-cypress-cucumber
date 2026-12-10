@@ -1,19 +1,26 @@
 import userData from "./userData.json";
 import { clickButton } from "../elements/button.js";
 import { enterIntoField } from "../elements/field.js";
-import { waitForAllXhrRequests } from "../helpers/wait.js";
+import { getCurrentPage } from "../pages/page.js";
 
 export const loginWithUI = (user) => {
-  cy.log("Step--------------Logging in as user: " + user);
-  enterIntoField("Username", userData[user].Username);
-  enterIntoField("Password", userData[user].Password);
+  cy.log("Logging in as user: " + user);
+  loginWithCredentials(userData[user].Username, userData[user].Password);
+};
+
+export const loginWithCredentials = (username, password) => {
+  enterIntoField("Username", username);
+  enterIntoField("Password", password);
   clickButton("Login");
-  waitForAllXhrRequests();
 };
 
 export const logoutWithUI = () => {
-  cy.log("Step--------------Logging out");
+  cy.log("Logging out");
   clickButton("Menu");
   clickButton("Logout");
-  waitForAllXhrRequests();
+};
+
+export const checkErrorMessage = (message) => {
+  const locator = getCurrentPage().selects.ErrorMessage;
+  cy.get(locator.CSS).should("be.visible").and("contain", message);
 };

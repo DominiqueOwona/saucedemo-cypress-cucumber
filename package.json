@@ -1,7 +1,7 @@
 {
-  "name": "home-task",
+  "name": "saucedemo-cypress-cucumber",
   "version": "1.0.0",
-  "description": "cypress with cucumber for https://www.saucedemo.com/",
+  "description": "E2E tests for https://www.saucedemo.com with Cypress and Cucumber (Gherkin)",
   "main": "index.js",
   "scripts": {
     "test": "cypress run --spec \"**/*.feature\"",
@@ -11,20 +11,17 @@
   },
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/DominiqueOwona/saucedemo-cypress-cucumber"
   },
-  "author": "Lu",
+  "author": "Dominique Owona (based on a home task by Lubova Tretjakova)",
   "license": "MIT",
   "dependencies": {
-    "cypress-cucumber-preprocessor": "^4.3.1",
-    "git": "^0.1.5",
-    "typescript": "^5.2.2"
+    "cypress-cucumber-preprocessor": "^4.3.1"
   },
   "cypress-cucumber-preprocessor": {
     "nonGlobalStepDefinitions": true
   },
   "devDependencies": {
-    "@cypress/xpath": "^2.0.3",
     "cypress": "^13.6.4"
   }
 }
